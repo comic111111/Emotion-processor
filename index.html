@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Emotion Processor</title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+        <section>
+            <img src="bg.png" id="bg">
+            <img src="mountain.png" id="mountain">
+            <img src="road.png" id="road">
+            <h2 id="text">欢迎来到情绪处理基地</h2>
+        </section>
+
+    <div class="nav">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="toolkit.html">急救工具箱</a></li>
+            <li><a href="journal.html">烦恼卡片</a></li>
+            <li><a href="tarot.html">每日塔罗</a></li>
+        </ul>
+    </div>
+
+    <div class="welcome-section">
+    <h2>你好，亲爱的<span id="nicknameDisplay"></span> </h2>
+    <p>这里是你的情绪处理器</p>
+    <p>你可以：</p>
+    <ul>
+        <li> 在「急救工具箱」中存放你的正面能量，让它们成为支持你的力量</li>
+        <li> 在「每日塔罗」中抽取一张今日指引</li>
+        <li> 在「烦恼卡片」中写下你的坏情绪，让它们统统消失</li>
+    </ul>
+    <p>希望这个小小的网站，能对你的生活有所帮助</p>
+    
+    <p class="feedback-link">
+        <a href="mailto:gyk1904@outlook.com?subject=情绪处理器反馈">💌 有任何建议？给我写信</a>
+    </p>
+   </div>
+        
+        <script type="text/javascript">
+            if (!localStorage.getItem('nickname')) {
+                window.location.href = 'login.html';
+            }
+
+            window.onload = function() {
+                var nicknameDisplay = document.getElementById('nicknameDisplay');
+                if (nicknameDisplay) {
+                    nicknameDisplay.textContent = localStorage.getItem('nickname') || '朋友';
+                }
+            };
+
+            window.addEventListener('load', function() {
+                var nav = document.querySelector('.nav');
+                var section = document.querySelector('section');
+                var sectionHeight = section.offsetHeight;
+
+                function handleScroll() {
+                    if (window.scrollY >= sectionHeight) {
+                        nav.classList.add('nav-fixed');
+                    } else {
+                        nav.classList.remove('nav-fixed');
+                    }
+
+                    var bg = document.getElementById("bg");
+                    var mountain = document.getElementById("mountain");
+                    var road = document.getElementById("road");
+                    var text = document.getElementById("text");
+                    var value = window.scrollY;
+                    
+                    if (bg) bg.style.top = value * 1 + 'px';
+                    if (mountain) mountain.style.top = value * 1 + 'px';
+                    if (road) road.style.top = value * 0.8 + 'px';
+                    if (text) text.style.top = value * 0.3 + 'px';
+                }
+
+                window.addEventListener('scroll', handleScroll);
+
+                var homeLink = document.querySelector('.nav a[href="index.html"]');
+                if (homeLink) {
+                    homeLink.addEventListener('click', function(e) {
+                        window.scrollTo(0, 0);
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

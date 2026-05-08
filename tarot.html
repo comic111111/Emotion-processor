@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>每日塔罗</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        #ripple-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        .tarot-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 120px 40px 60px;
+            perspective: 1200px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .tarot-card {
+            width: 360px;
+            height: 520px;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            transform: rotateX(45deg) translateY(60px);
+        }
+
+        .tarot-card:hover {
+            transform: rotateX(15deg) translateY(-20px);
+        }
+
+        .tarot-card.selected {
+            animation: cardStand 0.5s ease forwards;
+        }
+
+        .tarot-card.flipped {
+            animation: cardFlip 0.6s ease forwards;
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .card-back {
+            background-image: url('tarot-image/卡背.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 6px solid #d4af37;
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        @keyframes cardStand {
+            0% { transform: rotateX(45deg) translateY(60px); }
+            50% { transform: rotateX(10deg) translateY(-20px); }
+            100% { transform: rotateX(0deg) translateY(-40px); }
+        }
+
+        @keyframes cardFlip {
+            0% { transform: rotateX(0deg) translateY(-40px) rotateY(0deg); }
+            50% { transform: rotateX(0deg) translateY(-60px) rotateY(90deg); }
+            100% { transform: rotateX(0deg) translateY(-40px) rotateY(180deg); }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: transparent;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(89, 100, 118, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-card-image {
+            width: 200px;
+            height: 280px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            object-fit: cover;
+        }
+
+        .modal-card-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #f5e6d3;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.6);
+            margin-bottom: 25px;
+            letter-spacing: 8px;
+        }
+
+        .modal-card-meaning {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 17px;
+            line-height: 2.0;
+            color: rgba(255,255,255,0.95);
+            text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: 400;
+            white-space: pre-line;
+        }
+
+        .close-btn {
+            margin-top: 25px;
+            padding: 12px 40px;
+            background: linear-gradient(145deg, #c9a227, #a68723);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 3px;
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        .close-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(201, 162, 39, 0.4);
+        }
+
+        .hint-text {
+            text-align: center;
+            color: #f5e6d3;
+            font-size: 32px;
+            margin: 40px 0;
+            text-shadow: 0 3px 15px rgba(0,0,0,0.6);
+            font-family: 'Ma Shan Zheng', cursive;
+            letter-spacing: 12px;
+            position: relative;
+            z-index: 10;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav {
+            position: relative;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .tarot-container {
+                gap: 30px;
+                padding: 100px 20px 40px;
+            }
+
+            .tarot-card {
+                width: 200px;
+                height: 290px;
+                transform: rotateX(45deg) translateY(30px);
+            }
+
+            .tarot-card:hover {
+                transform: rotateX(15deg) translateY(-10px);
+            }
+
+            @keyframes cardStand {
+                0% { transform: rotateX(45deg) translateY(30px); }
+                50% { transform: rotateX(10deg) translateY(-10px); }
+                100% { transform: rotateX(0deg) translateY(-20px); }
+            }
+
+            @keyframes cardFlip {
+                0% { transform: rotateX(0deg) translateY(-20px) rotateY(0deg); }
+                50% { transform: rotateX(0deg) translateY(-30px) rotateY(90deg); }
+                100% { transform: rotateX(0deg) translateY(-20px) rotateY(180deg); }
+            }
+
+            .hint-text {
+                font-size: 20px;
+                letter-spacing: 6px;
+                padding: 10px 20px;
+                margin: 20px 0;
+            }
+
+            .modal-content {
+                padding: 25px;
+                width: 95%;
+            }
+
+            .modal-card-image {
+                width: 140px;
+                height: 200px;
+            }
+
+            .modal-card-name {
+                font-size: 24px;
+                letter-spacing: 4px;
+                margin-bottom: 15px;
+            }
+
+            .modal-card-meaning {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .close-btn {
+                padding: 10px 30px;
+                font-size: 14px;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tarot-container {
+                gap: 20px;
+                padding: 80px 10px 30px;
+            }
+
+            .tarot-card {
+                width: 150px;
+                height: 215px;
+            }
+
+            .hint-text {
+                font-size: 16px;
+                letter-spacing: 4px;
+            }
+
+            .modal-card-image {
+                width: 100px;
+                height: 145px;
+            }
+
+            .modal-card-name {
+                font-size: 20px;
+            }
+
+            .modal-card-meaning {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body class="tarot-page">
+    <canvas id="ripple-canvas"></canvas>
+    <div class="nav">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="toolkit.html">急救工具箱</a></li>
+            <li><a href="journal.html">烦恼卡片</a></li>
+            <li><a href="tarot.html">每日塔罗</a></li>
+        </ul>
+    </div>
+
+    <p class="hint-text">请选择一张牌来获取今日指引</p>
+
+    <div class="tarot-container">
+        <div class="tarot-card" data-card="0">
+            <div class="card-face card-back"></div>
+            <div class="card-face card-front">
+                <img src="" alt="">
+            </div>
+        </div>
+        <div class="tarot-card" data-card="1">
+            <div class="card-face card-back"></div>
+            <div class="card-face card-front">
+                <img src="" alt="">
+            </div>
+        </div>
+        <div class="tarot-card" data-card="2">
+            <div class="card-face card-back"></div>
+            <div class="card-face card-front">
+                <img src="" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <img src="" alt="" class="modal-card-image" id="modalImage">
+            <h2 class="modal-card-name" id="modalName"></h2>
+            <p class="modal-card-meaning" id="modalMeaning"></p>
+            <button class="close-btn" onclick="closeModal()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        class RippleEffect {
+            constructor() {
+                this.canvas = document.getElementById('ripple-canvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.ripples = [];
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                window.addEventListener('click', (e) => this.createRipple(e));
+                this.animate();
+            }
+
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+
+            createRipple(e) {
+                this.ripples.push({
+                    x: e.clientX,
+                    y: e.clientY,
+                    radius: 0,
+                    maxRadius: Math.max(this.canvas.width, this.canvas.height) * 0.5,
+                    opacity: 0.8,
+                    speed: 2 + Math.random() * 2
+                });
+            }
+
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                this.ripples.forEach((ripple, index) => {
+                    ripple.radius += ripple.speed;
+                    ripple.opacity -= 0.005;
+
+                    if (ripple.opacity <= 0 || ripple.radius >= ripple.maxRadius) {
+                        this.ripples.splice(index, 1);
+                        return;
+                    }
+
+                    const gradient = this.ctx.createRadialGradient(
+                        ripple.x, ripple.y, ripple.radius * 0.5,
+                        ripple.x, ripple.y, ripple.radius
+                    );
+                    gradient.addColorStop(0, `rgba(212, 175, 55, ${ripple.opacity * 0.3})`);
+                    gradient.addColorStop(0.5, `rgba(196, 156, 45, ${ripple.opacity * 0.2})`);
+                    gradient.addColorStop(1, `rgba(180, 136, 35, 0)`);
+
+                    this.ctx.beginPath();
+                    this.ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+                    this.ctx.fillStyle = gradient;
+                    this.ctx.fill();
+                });
+
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+
+        new RippleEffect();
+
+        const tarotCards = [
+            { name: '愚者', filename: '愚者.jpg', meaning: '无限可能，天真信任，活在当下，勇敢地迈出第一步。\n\n相信此刻的出发，不必等到万事俱备。' },
+            { name: '魔术师', filename: '魔术师.jpg', meaning: '拥有显化梦想的全部资源：专注、行动力与四元素的掌握。\n\n你需要的资源早已在手边，专注创造。' },
+            { name: '女祭司', filename: '女祭司.jpg', meaning: '内在的智慧与直觉，静默中蕴含深刻洞见，相信未显化之物。\n\n安静下来，听听内心那个微弱但真实的声音。' },
+            { name: '皇后', filename: '皇后.jpg', meaning: '丰盛、创造力、生命力。滋养自我与他人，感受自然的慷慨。\n\n让自己沉浸在美好与滋养中，也大方给予他人。' },
+            { name: '皇帝', filename: '皇帝.jpg', meaning: '结构、秩序、稳定的领导力。为梦想建立坚实的现实基础。\n\n为自己的目标搭好框架，秩序带来真正的自由。' },
+            { name: '教皇', filename: '教皇.jpg', meaning: '传统智慧、教育与精神指引。找到归属感与道德准则。\n\n找到值得信任的良师或社群，传承让你走得更稳。' },
+            { name: '恋人', filename: '恋人.jpg', meaning: '选择、和谐、爱的结合。忠于自己的价值观与心之所向。\n\n做忠于内心的选择，爱与真诚会带你去对的地方。' },
+            { name: '战车', filename: '战车.jpg', meaning: '意志力与自律。驾驭内心的对立面，战胜障碍，抵达胜利。\n\n用坚定的意志掌控方向，冲突也能转化为前进的动力。' },
+            { name: '力量', filename: '力量.jpg', meaning: '温柔的勇气。以耐心、同情与坚韧驯服内心的野兽。\n\n用温柔与耐心对待“难搞”的情绪或人，那才是真勇气。' },
+            { name: '隐士', filename: '隐士.jpg', meaning: '内省与独处的智慧。从内在找到答案，成为他人的灯塔。\n\n独处不是孤单，是点亮自己内心那盏灯的时候。' },
+            { name: '命运之轮', filename: '命运之轮.jpg', meaning: '生命周期的转变。好运、机遇与成长皆来自接受变化。\n\n顺流而行，一切变化都在带你走向更适合的位置。' },
+            { name: '正义', filename: '正义.jpg', meaning: '因果平衡，公平与诚实。为自己的选择负责，恢复清晰与和谐。\n\n对自己诚实，种什么因，就得什么果，这很公平。' },
+            { name: '倒吊人', filename: '倒吊人.jpg', meaning: '自愿的视角转换。暂时的停顿或牺牲带来更深的觉悟与平静。\n\n换个角度看问题，暂停不是失败，是新的理解在生长。' },
+            { name: '死神', filename: '死神.jpg', meaning: '结束与新生。放手不再服务的事物，为更好的未来腾出空间。\n\n坦然关闭一扇门，新的大门才会为你打开。' },
+            { name: '节制', filename: '节制.jpg', meaning: '平衡、适应与调和。整合对立面，创造流动与健康的中道。\n\n不急不躁，找到自己的节奏，在平衡中慢慢前进。' },
+            { name: '恶魔', filename: '恶魔.jpg', meaning: '面对自己的阴影与执念。认出束缚，便能重新拿回自由选择的力量。\n\n看清是什么绑住了你，看见它，你就开始自由了。' },
+            { name: '高塔', filename: '高塔.jpg', meaning: '突然的突破或拆解。旧结构的崩塌是为了更真实、牢固的重建。\n\n旧的崩塌不可怕，那是在为你更牢固的真实腾地方。' },
+            { name: '星星', filename: '星星.jpg', meaning: '希望、疗愈与灵感。暴风雨后的宁静，相信宇宙的善意引导。\n\n哪怕只有一点点微光，也值得相信：一切都会好起来。' },
+            { name: '月亮', filename: '月亮.jpg', meaning: '潜意识、梦与不确定性。信任直觉，穿越迷雾，抵达深层真相。\n\n看不清前路时，先相信直觉，它比眼睛知道得更多。' },
+            { name: '太阳', filename: '太阳.jpg', meaning: '喜悦、成功与明悟。纯粹的能量，一切清晰、温暖而生机勃勃。\n\n大大方方地快乐，所有美好此刻都清清楚楚。' },
+            { name: '审判', filename: '审判.jpg', meaning: '觉醒、赦免与召唤。听到内在的召唤，释放过去，获得重生。\n\n听见内心那个“该改变了”的呼唤，那是重生的闹钟。' },
+            { name: '世界', filename: '世界.jpg', meaning: '完成、整合与圆满。旅程的奖赏——内在与外在的和谐统一。\n\n你已完成了一个阶段，完整地接纳自己，庆祝吧。' }
+        ];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        const cards = document.querySelectorAll('.tarot-card');
+        const hintText = document.querySelector('.hint-text');
+        let isLocked = false;
+
+        function getTodayString() {
+            const today = new Date();
+            return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        }
+
+        function getStoredData() {
+            const stored = localStorage.getItem('tarot_daily_card');
+            if (!stored) return null;
+            const data = JSON.parse(stored);
+            if (data.date === getTodayString()) {
+                return data;
+            }
+            return null;
+        }
+
+        function storeCardData(cardIndex, shuffledOrder) {
+            localStorage.setItem('tarot_daily_card', JSON.stringify({
+                date: getTodayString(),
+                cardIndex: cardIndex,
+                shuffledOrder: shuffledOrder
+            }));
+        }
+
+        function initCards() {
+            const storedData = getStoredData();
+            let shuffled;
+            
+            if (storedData && storedData.shuffledOrder) {
+                shuffled = storedData.shuffledOrder;
+            } else {
+                shuffled = shuffleArray([...tarotCards.keys()]);
+            }
+            
+            currentShuffledOrder = shuffled;
+            
+            cards.forEach((card, index) => {
+                const cardIndex = shuffled[index];
+                card.dataset.card = cardIndex;
+                card.classList.remove('selected', 'flipped');
+                const img = card.querySelector('.card-front img');
+                img.src = `tarot-image/${tarotCards[cardIndex].filename}`;
+                img.alt = tarotCards[cardIndex].name;
+                
+                if (storedData !== null && cardIndex === storedData.cardIndex) {
+                    card.classList.add('selected', 'flipped');
+                    isLocked = true;
+                    hintText.style.display = 'none';
+                }
+            });
+
+            const nickname = localStorage.getItem('nickname') || '朋友';
+            
+            if (storedData === null) {
+                isLocked = false;
+                hintText.textContent = '请选择一张牌来获取今日指引';
+                hintText.style.display = 'block';
+            } else {
+                hintText.textContent = nickname + '，你的今日塔罗已抽取';
+                hintText.style.display = 'block';
+            }
+        }
+
+        let currentShuffledOrder = [];
+
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                if (this.classList.contains('flipped') || isLocked) {
+                    showModal(parseInt(this.dataset.card));
+                    return;
+                }
+                
+                this.classList.add('selected');
+                isLocked = true;
+                const cardIndex = parseInt(this.dataset.card);
+                storeCardData(cardIndex, currentShuffledOrder);
+                
+                setTimeout(() => {
+                    this.classList.add('flipped');
+                    hintText.style.display = 'none';
+                }, 500);
+            });
+        });
+
+        function showModal(cardIndex) {
+            const card = tarotCards[cardIndex];
+            document.getElementById('modalImage').src = `tarot-image/${card.filename}`;
+            document.getElementById('modalName').textContent = card.name;
+            document.getElementById('modalMeaning').textContent = card.meaning;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        initCards();
+    </script>
+</body>
+</html>

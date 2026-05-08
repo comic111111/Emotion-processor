@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>toolkit</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="other-page">
+
+    <div class="nav">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="toolkit.html">急救工具箱</a></li>
+            <li><a href="journal.html">烦恼卡片</a></li>
+            <li><a href="tarot.html">每日塔罗</a></li>
+        </ul>
+    </div>
+
+
+    <div id="banner">
+        <div class="img-list img-wrapper">
+            <div class="img-box" data-module="personal">
+                <div class="img-overlay">
+                    <div class="img-title">个人空间</div>
+                    <div class="img-desc">你可以在这里留下并随时查看那些最能让你快乐的东西</div>
+                </div>
+                <img src="./轮播图/b.jpg" alt="个人空间">
+            </div>
+            <div class="img-box" data-module="mood">
+                <div class="img-overlay">
+                    <div class="img-title">情绪检查</div>
+                    <div class="img-desc">快速了解困扰你的负面情绪</div>
+                </div>
+                <img src="./轮播图/c.jpg" alt="情绪检查">
+            </div>
+            <div class="img-box" data-module="breathing">
+                <div class="img-overlay">
+                    <div class="img-title">即时呼吸</div>
+                    <div class="img-desc">深呼吸是最朴素有效的情绪调节方式</div>
+                </div>
+                <img src="./轮播图/a.jpg" alt="即时呼吸">
+            </div>
+            <div class="img-box" data-module="personal">
+                <div class="img-overlay">
+                    <div class="img-title">个人空间</div>
+                    <div class="img-desc">你可以在这里留下并随时查看那些最能让你快乐的东西</div>
+                </div>
+                <img src="./轮播图/b.jpg" alt="个人空间">
+            </div>
+            <div class="img-box" data-module="mood">
+                <div class="img-overlay">
+                    <div class="img-title">情绪检查</div>
+                    <div class="img-desc">快速了解困扰你的负面情绪</div>
+                </div>
+                <img src="./轮播图/c.jpg" alt="情绪检查">
+            </div>
+            <div class="img-box" data-module="breathing">
+                <div class="img-overlay">
+                    <div class="img-title">即时呼吸</div>
+                    <div class="img-desc">深呼吸是最朴素有效的情绪调节方式</div>
+                </div>
+                <img src="./轮播图/a.jpg" alt="即时呼吸">
+            </div>
+        </div>
+    </div>
+    <div class="btn-group">
+        <button class="last btn">‹</button>
+        <span class="btn-text">在这里选择对你有帮助的工具吧</span>
+        <button class="next btn">›</button>
+    </div>
+
+    <button id="exit-btn" class="exit-btn">← 返回工具箱</button>
+
+    <div class="modules-container">
+        <div class="module module-breathing">
+            <h2>即时呼吸</h2>
+            <p>请跟随以下节奏呼吸，想象你正在和这个小球互动：</p>
+            <div class="breathing-circle">
+                <span class="breathing-text">准备开始</span>
+            </div>
+            <div class="breathing-controls">
+                <button id="start-breathing">开始呼吸练习</button>
+                <button id="stop-breathing">停止</button>
+            </div>
+            <p class="breathing-hint">用鼻子深深吸气4秒，屏住呼吸4秒，然后慢慢呼气6秒</p>
+        </div>
+
+        <div class="module module-personal">
+            <h2>个人空间</h2>
+            
+            <div class="personal-content">
+                <div class="gallery-section">
+                    <div class="section-header">
+                        <h3 class="gallery-title"></h3>
+                        <label for="image-file-input" class="upload-link">+ 添加图片</label>
+                        <input type="file" accept="image/*" class="upload-input" id="image-file-input" multiple>
+                    </div>
+                    <div class="image-strip" id="image-strip">
+                        <div class="empty-hint" id="image-hint">想一想有什么值得高兴的东西吧</div>
+                    </div>
+                </div>
+                
+                <div class="player-section">
+                    <div class="player-card">
+                        <div class="card-header">
+                            <h3>音乐</h3>
+                            <label for="music-file-input" class="upload-link">+ 添加</label>
+                            <input type="file" accept="audio/*" class="upload-input" id="music-file-input">
+                        </div>
+                        <div class="player-content">
+                            <audio controls class="media-player" id="audio-player">
+                            
+                            <div class="media-list" id="music-list">
+                                <div class="empty-hint" id="music-hint">还没有添加音乐</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="player-card">
+                        <div class="card-header">
+                            <h3>视频</h3>
+                            <label for="video-file-input" class="upload-link">+ 添加</label>
+                            <input type="file" accept="video/*" class="upload-input" id="video-file-input">
+                        </div>
+                        <div class="player-content">
+                            <div class="media-list" id="video-list">
+                                <div class="empty-hint" id="video-hint">还没有添加视频</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="module module-mood">
+            <h2>情绪检查</h2>
+            <p class="disclaimer">本测评结果仅供参考，不能代替专业诊断。若感到持续不适，请及时寻求专业心理帮助。</p>
+            
+            <div class="mood-test-container">
+                <div class="test-sidebar">
+                    <div class="test-buttons-vertical">
+                        <button class="test-btn-vertical" data-test="gad7">
+                            <span class="test-name">GAD-7 焦虑量表</span>
+                            <span class="test-score" id="gad7-score"></span>
+                        </button>
+                        <button class="test-btn-vertical" data-test="phq9">
+                            <span class="test-name">PHQ-9 抑郁量表</span>
+                            <span class="test-score" id="phq9-score"></span>
+                        </button>
+                        <button class="test-btn-vertical" data-test="dass21">
+                            <span class="test-name">DASS-21 三维量表</span>
+                            <span class="test-score" id="dass21-score"></span>
+                        </button>
+                        <button class="test-btn-vertical" data-test="ghq12">
+                            <span class="test-name">GHQ-12 健康问卷</span>
+                            <span class="test-score" id="ghq12-score"></span>
+                        </button>
+                        <button class="test-btn-vertical" data-test="bsrs5">
+                            <span class="test-name">BSRS-5 快速筛查</span>
+                            <span class="test-score" id="bsrs5-score"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="charts-area">
+                    <div class="chart-card">
+                        <h4>当前状态雷达图</h4>
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>情绪趋势图</h4>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h4>量表得分对比</h4>
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="video-modal" class="modal-overlay">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h3 id="video-modal-title">视频播放</h3>
+                <button class="modal-close" onclick="closeVideoModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <video controls class="video-modal-player" id="video-modal-player">
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <div id="test-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="question-progress">
+                    <span id="current-question">1</span> / <span id="total-questions">1</span>
+                </div>
+                <div class="question-container" id="question-container">
+                    <div class="question-text" id="question-text"></div>
+                    <div class="question-options" id="question-options"></div>
+                </div>
+                <div class="modal-nav">
+                    <button id="prev-btn" class="nav-btn" disabled>上一题</button>
+                    <button id="next-btn" class="nav-btn">下一题</button>
+                    <button id="submit-btn" class="nav-btn submit" style="display: none">提交测评</button>
+                </div>
+            </div>
+            <div class="modal-result" id="modal-result" style="display: none;">
+                <div id="result-content"></div>
+                <button class="close-result-btn">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const imgListOne = document.querySelector('.img-list')
+        const root = document.documentElement;
+        const btnGroup = document.querySelector('.btn-group')
+        const lastBtn = document.querySelector('.last')
+        const nextBtn = document.querySelector('.next')
+        const nav = document.querySelector('.nav')
+        const banner = document.getElementById('banner')
+        const exitBtn = document.getElementById('exit-btn')
+        const modulesContainer = document.querySelector('.modules-container')
+
+        const postSpacing = Number(getComputedStyle(root).getPropertyValue('--post-spacing').replace("vw", ""));
+        const postSize = Number(getComputedStyle(root).getPropertyValue('--post-size').replace("vw", ""));
+        const imgBoxLength = postSize + postSpacing
+
+        let currentIndex = 1
+        let isAnimating = false
+        const animationTime = 500
+
+        imgListOne.style.transition = animationTime + 'ms ease'
+        imgListOne.style.left = -imgBoxLength + 'vw'
+
+        setTimeout(function () {
+            btnGroup.style.opacity = '1'
+            btnGroup.style.bottom = '5%'
+        }, animationTime)
+
+        function updateActiveImage() {
+            document.querySelectorAll('.img-box').forEach((box, index) => {
+                box.classList.remove('active')
+                const actualIndex = (index - currentIndex + 6) % 6
+                if (actualIndex === 1) {
+                    box.classList.add('active')
+                }
+            })
+        }
+
+        function scrollToIndex(targetIndex) {
+            if (isAnimating) return
+            isAnimating = true
+
+            imgListOne.style.left = -targetIndex * imgBoxLength + 'vw'
+
+            setTimeout(() => {
+                if (targetIndex <= 0) {
+                    currentIndex = 3
+                    imgListOne.style.transition = 'none'
+                    imgListOne.style.left = -currentIndex * imgBoxLength + 'vw'
+                } else if (targetIndex >= 4) {
+                    currentIndex = 1
+                    imgListOne.style.transition = 'none'
+                    imgListOne.style.left = -currentIndex * imgBoxLength + 'vw'
+                } else {
+                    currentIndex = targetIndex
+                }
+
+                setTimeout(() => {
+                    imgListOne.style.transition = animationTime + 'ms ease'
+                    isAnimating = false
+                }, 50)
+            }, animationTime)
+        }
+
+        nextBtn.onclick = () => {
+            scrollToIndex(currentIndex + 1)
+            setTimeout(updateActiveImage, animationTime + 100)
+        }
+        lastBtn.onclick = () => {
+            scrollToIndex(currentIndex - 1)
+            setTimeout(updateActiveImage, animationTime + 100)
+        }
+
+        updateActiveImage()
+
+        function enterFunctionMode(moduleName) {
+            nav.style.display = 'none'
+            banner.style.display = 'none'
+            btnGroup.style.display = 'none'
+            exitBtn.style.display = 'block'
+            
+            document.querySelectorAll('.module').forEach(module => {
+                module.style.display = 'none'
+                module.classList.remove('active')
+            })
+            
+            modulesContainer.classList.add('active')
+            setTimeout(() => {
+                const targetModule = document.querySelector(`.module-${moduleName}`)
+                if (targetModule) {
+                    if (moduleName === 'mood') {
+                        targetModule.style.display = 'block'
+                        targetModule.classList.add('active')
+                        setTimeout(() => updateCharts(), 200)
+                    } else if (moduleName === 'personal') {
+                        targetModule.style.display = 'block'
+                        updateGalleryTitle()
+                    } else {
+                        targetModule.style.display = 'block'
+                    }
+                }
+            }, 300)
+        }
+
+        function updateGalleryTitle() {
+            const nickname = localStorage.getItem('nickname') || '我的'
+            const galleryTitle = document.querySelector('.gallery-title')
+            if (galleryTitle) {
+                galleryTitle.textContent = nickname + '的珍藏'
+            }
+        }
+
+        function exitToCarousel() {
+            nav.style.display = 'flex'
+            banner.style.display = 'block'
+            btnGroup.style.display = 'flex'
+            exitBtn.style.display = 'none'
+            
+            document.querySelectorAll('.module').forEach(module => {
+                module.style.display = 'none'
+            })
+            
+            modulesContainer.classList.remove('active')
+        }
+
+        document.querySelectorAll('.img-box').forEach(box => {
+            box.addEventListener('click', function() {
+                if (!this.classList.contains('active')) return
+                const moduleName = this.dataset.module
+                enterFunctionMode(moduleName)
+            })
+        })
+
+        exitBtn.addEventListener('click', exitToCarousel)
+
+        const breathingCircle = document.querySelector('.breathing-circle')
+        const breathingText = document.querySelector('.breathing-text')
+        const startBreathingBtn = document.getElementById('start-breathing')
+        const stopBreathingBtn = document.getElementById('stop-breathing')
+        let breathingInterval = null
+
+        function startBreathing() {
+            let phase = 'inhale'
+            let count = 0
+            
+            breathingCircle.style.transform = 'scale(0.5)'
+            
+            breathingInterval = setInterval(() => {
+                if (phase === 'inhale') {
+                    breathingText.textContent = `吸气 ${count + 1}/4`
+                    if (count === 3) {
+                        breathingCircle.style.transform = 'scale(1.0)'
+                    } else {
+                        const inhaleScale = 0.5 + count * 0.125
+                        breathingCircle.style.transform = `scale(${inhaleScale})`
+                    }
+                    count++
+                    if (count >= 4) {
+                        phase = 'hold'
+                        count = 0
+                    }
+                } else if (phase === 'hold') {
+                    breathingText.textContent = `屏住 ${count + 1}/4`
+                    breathingCircle.style.transform = 'scale(1.0)'
+                    count++
+                    if (count >= 4) {
+                        phase = 'exhale'
+                        count = 0
+                    }
+                } else {
+                    breathingText.textContent = `呼气 ${count + 1}/6`
+                    if (count === 5) {
+                        breathingCircle.style.transform = 'scale(0.5)'
+                    } else {
+                        const exhaleScale = 1.0 - count * (0.5 / 6)
+                        breathingCircle.style.transform = `scale(${exhaleScale})`
+                    }
+                    count++
+                    if (count >= 6) {
+                        phase = 'inhale'
+                        count = 0
+                    }
+                }
+            }, 1000)
+        }
+
+        function stopBreathing() {
+            if (breathingInterval) {
+                clearInterval(breathingInterval)
+                breathingInterval = null
+                breathingCircle.style.transform = 'scale(1)'
+                breathingText.textContent = '准备开始'
+                
+                const nickname = localStorage.getItem('nickname') || '朋友'
+                alert(`${nickname}，你现在感觉好一点了吗？`)
+            }
+        }
+
+        startBreathingBtn.addEventListener('click', startBreathing)
+        stopBreathingBtn.addEventListener('click', stopBreathing)
+
+        const audioPlayer = document.getElementById('audio-player')
+        const imageStrip = document.getElementById('image-strip')
+        const musicFileInput = document.getElementById('music-file-input')
+        const videoFileInput = document.getElementById('video-file-input')
+        const imageFileInput = document.getElementById('image-file-input')
+        const musicList = document.getElementById('music-list')
+        const videoList = document.getElementById('video-list')
+        const videoModalPlayer = document.getElementById('video-modal-player')
+
+        const MUSIC_KEY = 'personal_music_list'
+        const VIDEO_KEY = 'personal_video_list'
+        const IMAGES_KEY = 'personal_images'
+
+        function loadMedia() {
+            const savedMusicList = localStorage.getItem(MUSIC_KEY)
+            if (savedMusicList) {
+                const musicItems = JSON.parse(savedMusicList)
+                if (musicItems.length > 0) {
+                    document.getElementById('music-hint').style.display = 'none'
+                    musicItems.forEach(item => {
+                        addMusicItem(item)
+                    })
+                    audioPlayer.src = musicItems[0].data
+                    audioPlayer.style.display = 'block'
+                }
+            }
+            
+            const savedVideoList = localStorage.getItem(VIDEO_KEY)
+            if (savedVideoList) {
+                const videoItems = JSON.parse(savedVideoList)
+                if (videoItems.length > 0) {
+                    document.getElementById('video-hint').style.display = 'none'
+                    videoItems.forEach(item => {
+                        addVideoItem(item)
+                    })
+                }
+            }
+            
+            const savedImages = localStorage.getItem(IMAGES_KEY)
+            if (savedImages) {
+                const images = JSON.parse(savedImages)
+                if (images.length > 0) {
+                    document.getElementById('image-hint').style.display = 'none'
+                    images.forEach(imgData => {
+                        addImageToStrip(imgData)
+                    })
+                }
+            }
+            
+            updateGalleryTitle()
+        }
+
+        function addMusicItem(item) {
+            const li = document.createElement('li')
+            li.className = 'media-item'
+            li.dataset.id = item.id
+            li.innerHTML = `
+                <span class="media-name">${item.name}</span>
+                <button class="play-btn" data-id="${item.id}">播放</button>
+                <button class="delete-btn" data-id="${item.id}">删除</button>
+            `
+            li.querySelector('.play-btn').addEventListener('click', () => {
+                audioPlayer.src = item.data
+                audioPlayer.play()
+            })
+            li.querySelector('.delete-btn').addEventListener('click', () => {
+                li.remove()
+                removeMusicItem(item.id)
+            })
+            musicList.appendChild(li)
+        }
+
+        function addVideoItem(item) {
+            const li = document.createElement('li')
+            li.className = 'media-item'
+            li.dataset.id = item.id
+            li.innerHTML = `
+                <span class="media-name">${item.name}</span>
+                <button class="play-btn" data-id="${item.id}">播放</button>
+                <button class="delete-btn" data-id="${item.id}">删除</button>
+            `
+            li.querySelector('.play-btn').addEventListener('click', () => {
+                openVideoModal(item)
+            })
+            li.querySelector('.delete-btn').addEventListener('click', () => {
+                li.remove()
+                removeVideoItem(item.id)
+            })
+            videoList.appendChild(li)
+        }
+
+        function openVideoModal(item) {
+            const videoModal = document.getElementById('video-modal')
+            const modalTitle = document.getElementById('video-modal-title')
+            videoModalPlayer.src = item.data
+            modalTitle.textContent = item.name
+            videoModal.style.display = 'flex'
+            videoModalPlayer.play()
+        }
+
+        function closeVideoModal() {
+            const videoModal = document.getElementById('video-modal')
+            videoModalPlayer.pause()
+            videoModalPlayer.src = ''
+            videoModal.style.display = 'none'
+        }
+
+        function removeMusicItem(id) {
+            const savedMusicList = localStorage.getItem(MUSIC_KEY)
+            if (savedMusicList) {
+                const musicItems = JSON.parse(savedMusicList)
+                const filtered = musicItems.filter(item => item.id !== id)
+                localStorage.setItem(MUSIC_KEY, JSON.stringify(filtered))
+                
+                if (filtered.length === 0) {
+                    document.getElementById('music-hint').style.display = 'block'
+                    audioPlayer.style.display = 'none'
+                    audioPlayer.src = ''
+                } else {
+                    audioPlayer.src = filtered[0].data
+                }
+            }
+        }
+
+        function removeVideoItem(id) {
+            const savedVideoList = localStorage.getItem(VIDEO_KEY)
+            if (savedVideoList) {
+                const videoItems = JSON.parse(savedVideoList)
+                const filtered = videoItems.filter(item => item.id !== id)
+                localStorage.setItem(VIDEO_KEY, JSON.stringify(filtered))
+                
+                if (filtered.length === 0) {
+                    document.getElementById('video-hint').style.display = 'block'
+                }
+            }
+        }
+
+        function addImageToStrip(imgData) {
+            const imgContainer = document.createElement('div')
+            imgContainer.className = 'image-item'
+            
+            const img = document.createElement('img')
+            img.src = imgData
+            img.alt = '珍藏'
+            
+            const deleteBtn = document.createElement('button')
+            deleteBtn.className = 'delete-image-btn'
+            deleteBtn.innerHTML = '&times;'
+            deleteBtn.onclick = function() {
+                imgContainer.remove()
+                removeImage(imgData)
+            }
+            
+            imgContainer.appendChild(img)
+            imgContainer.appendChild(deleteBtn)
+            imageStrip.appendChild(imgContainer)
+        }
+
+        function removeImage(imgData) {
+            const savedImages = localStorage.getItem(IMAGES_KEY)
+            if (savedImages) {
+                const images = JSON.parse(savedImages)
+                const filtered = images.filter(img => img !== imgData)
+                localStorage.setItem(IMAGES_KEY, JSON.stringify(filtered))
+                
+                if (filtered.length === 0) {
+                    document.getElementById('image-hint').style.display = 'block'
+                }
+            }
+        }
+
+        musicFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0]
+            if (file) {
+                const reader = new FileReader()
+                reader.onload = function(event) {
+                    const savedMusicList = localStorage.getItem(MUSIC_KEY)
+                    const musicItems = savedMusicList ? JSON.parse(savedMusicList) : []
+                    
+                    const newItem = {
+                        id: Date.now().toString(),
+                        name: file.name,
+                        data: event.target.result
+                    }
+                    
+                    musicItems.push(newItem)
+                    localStorage.setItem(MUSIC_KEY, JSON.stringify(musicItems))
+                    
+                    document.getElementById('music-hint').style.display = 'none'
+                    addMusicItem(newItem)
+                    
+                    audioPlayer.src = newItem.data
+                    audioPlayer.style.display = 'block'
+                }
+                reader.readAsDataURL(file)
+            }
+        })
+
+        videoFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0]
+            if (file) {
+                const reader = new FileReader()
+                reader.onload = function(event) {
+                    const savedVideoList = localStorage.getItem(VIDEO_KEY)
+                    const videoItems = savedVideoList ? JSON.parse(savedVideoList) : []
+                    
+                    const newItem = {
+                        id: Date.now().toString(),
+                        name: file.name,
+                        data: event.target.result
+                    }
+                    
+                    videoItems.push(newItem)
+                    localStorage.setItem(VIDEO_KEY, JSON.stringify(videoItems))
+                    
+                    document.getElementById('video-hint').style.display = 'none'
+                    addVideoItem(newItem)
+                }
+                reader.readAsDataURL(file)
+            }
+        })
+
+        imageFileInput.addEventListener('change', function(e) {
+            const files = e.target.files
+            if (files) {
+                const savedImages = localStorage.getItem(IMAGES_KEY)
+                const images = savedImages ? JSON.parse(savedImages) : []
+                
+                Array.from(files).forEach(file => {
+                    const reader = new FileReader()
+                    reader.onload = function(event) {
+                        const dataUrl = event.target.result
+                        images.push(dataUrl)
+                        localStorage.setItem(IMAGES_KEY, JSON.stringify(images))
+                        document.getElementById('image-hint').style.display = 'none'
+                        addImageToStrip(dataUrl)
+                    }
+                    reader.readAsDataURL(file)
+                })
+            }
+        })
+
+        loadMedia()
+
+        const testQuestions = {
+            gad7: {
+                title: 'GAD-7 广泛性焦虑障碍量表',
+                questions: [
+                    '感觉紧张、焦虑或烦躁',
+                    '不能停止或控制担忧',
+                    '对各种事情过分担忧',
+                    '难以放松',
+                    '感觉焦躁不安',
+                    '感觉容易疲劳',
+                    '注意力难以集中'
+                ],
+                scoring: ['完全没有', '几天', '一半以上天数', '几乎每天'],
+                maxScore: 21,
+                getLevel: (score) => {
+                    if (score <= 4) return { level: '无/极轻度焦虑', color: '#27ae60' }
+                    if (score <= 9) return { level: '轻度焦虑', color: '#f39c12' }
+                    if (score <= 14) return { level: '中度焦虑', color: '#e67e22' }
+                    return { level: '重度焦虑', color: '#e74c3c' }
+                }
+            },
+            phq9: {
+                title: 'PHQ-9 患者健康问卷',
+                questions: [
+                    '做事时提不起劲或没有兴趣',
+                    '感到心情低落、沮丧或绝望',
+                    '入睡困难、睡不安稳或睡得过多',
+                    '感觉疲倦或没有活力',
+                    '食欲不振或吃太多',
+                    '觉得自己很糟或觉得自己很失败',
+                    '注意力难以集中',
+                    '行动或说话速度变得缓慢',
+                    '有不如死掉或用某种方式伤害自己的念头'
+                ],
+                scoring: ['完全没有', '几天', '一半以上天数', '几乎每天'],
+                maxScore: 27,
+                getLevel: (score) => {
+                    if (score <= 4) return { level: '无/极轻度抑郁', color: '#27ae60' }
+                    if (score <= 9) return { level: '轻度抑郁', color: '#f39c12' }
+                    if (score <= 14) return { level: '中度抑郁', color: '#e67e22' }
+                    if (score <= 19) return { level: '中重度抑郁', color: '#d35400' }
+                    return { level: '重度抑郁', color: '#e74c3c' }
+                }
+            },
+            dass21: {
+                title: 'DASS-21 抑郁-焦虑-压力量表',
+                questions: {
+                    depression: [
+                        '我感到沮丧和忧郁', '我感到前途渺茫', '我觉得自己没有价值',
+                        '我对未来感到无望', '我感到情绪低落', '我觉得生活毫无意义', '我感到悲伤'
+                    ],
+                    anxiety: [
+                        '我感到紧张不安', '我感到害怕', '我感到心里发慌',
+                        '我感到坐立不安', '我感到恐惧', '我感到焦虑', '我有恐慌感'
+                    ],
+                    stress: [
+                        '我感到难以放松', '我感到紧张', '我容易发脾气',
+                        '我感到烦躁不安', '我感到不耐烦', '我感到有压力', '我感到过度兴奋'
+                    ]
+                },
+                scoring: ['完全不符合', '有些符合', '比较符合', '非常符合'],
+                getLevel: (scores) => {
+                    const getDassLevel = (score) => {
+                        if (score <= 9) return { level: '正常', color: '#27ae60' }
+                        if (score <= 14) return { level: '轻度', color: '#f39c12' }
+                        if (score <= 20) return { level: '中度', color: '#e67e22' }
+                        if (score <= 28) return { level: '重度', color: '#d35400' }
+                        return { level: '极重度', color: '#e74c3c' }
+                    }
+                    return {
+                        depression: getDassLevel(scores.depression),
+                        anxiety: getDassLevel(scores.anxiety),
+                        stress: getDassLevel(scores.stress)
+                    }
+                }
+            },
+            ghq12: {
+                title: 'GHQ-12 12项一般健康问卷',
+                questions: [
+                    '最近你是否觉得自己比平时更容易紧张或焦虑？',
+                    '最近你是否无缘无故感到害怕？',
+                    '最近你是否一直感到不开心或情绪低落？',
+                    '最近你是否觉得自己没用？',
+                    '最近你是否觉得自己做事时难以集中注意力？',
+                    '最近你觉得自己比平时更不愿意做事？',
+                    '最近你是否觉得自己难以入睡？',
+                    '最近你是否觉得自己总是很疲倦？',
+                    '最近你是否觉得自己无法克服困难？',
+                    '最近你是否觉得自己对事物提不起兴趣？',
+                    '最近你是否觉得自己难以做出决定？',
+                    '最近你是否觉得自己无法享受日常活动？'
+                ],
+                scoring: ['完全没有', '比平时少', '和平时一样', '比平时多'],
+                maxScore: 36,
+                getLevel: (score) => {
+                    if (score <= 4) return { level: '无明显心理困扰', color: '#27ae60' }
+                    if (score <= 8) return { level: '轻度心理困扰', color: '#f39c12' }
+                    if (score <= 12) return { level: '中度心理困扰', color: '#e67e22' }
+                    return { level: '重度心理困扰', color: '#e74c3c' }
+                }
+            },
+            bsrs5: {
+                title: 'BSRS-5 简式健康量表',
+                questions: [
+                    '最近一周内，你是否经常感到情绪低落？',
+                    '最近一周内，你是否经常感到焦虑或紧张？',
+                    '最近一周内，你是否经常感到烦躁或易怒？',
+                    '最近一周内，你是否经常感到疲倦或缺乏精力？',
+                    '最近一周内，你是否有过自杀的念头？'
+                ],
+                scoring: ['完全没有', '偶尔有', '经常有', '一直有'],
+                maxScore: 20,
+                getLevel: (score, answers) => {
+                    const result = { level: '', color: '#27ae60', warning: '' }
+                    if (score <= 6) result.level = '心理状态良好'
+                    else if (score <= 10) { result.level = '轻度心理困扰'; result.color = '#f39c12' }
+                    else if (score <= 15) { result.level = '中度心理困扰'; result.color = '#e67e22' }
+                    else { result.level = '重度心理困扰'; result.color = '#e74c3c' }
+                    if (answers[4] >= 2) result.warning = '您在自杀意念项上得分较高，建议尽快寻求专业心理帮助。'
+                    else if (score > 6) result.warning = '建议关注自身心理状态，必要时寻求专业帮助。'
+                    return result
+                }
+            }
+        }
+
+        let currentTest = null
+        let currentQuestionIndex = 0
+        let currentAnswers = []
+        let allQuestions = []
+        let radarChart = null
+        let trendChart = null
+        let comparisonChart = null
+
+        function loadHistory() {
+            const history = localStorage.getItem('moodHistory')
+            return history ? JSON.parse(history) : []
+        }
+
+        function saveHistory(entry) {
+            const history = loadHistory()
+            history.push(entry)
+            localStorage.setItem('moodHistory', JSON.stringify(history))
+        }
+
+        function updateScoreButtons() {
+            const history = loadHistory()
+            if (history.length === 0) return
+            
+            let gad7Score = null, phq9Score = null, dass21Done = false, ghq12Score = null, bsrs5Score = null
+            
+            history.forEach(record => {
+                if (record.anxiety !== undefined && gad7Score === null) gad7Score = record.anxiety
+                if (record.depression !== undefined && phq9Score === null) phq9Score = record.depression
+                if (record.dass21 && !dass21Done) dass21Done = true
+                if (record.ghq12 !== undefined && ghq12Score === null) ghq12Score = record.ghq12
+                if (record.bsrs5 !== undefined && bsrs5Score === null) bsrs5Score = record.bsrs5
+            })
+            
+            const gad7Btn = document.getElementById('gad7-score')
+            const phq9Btn = document.getElementById('phq9-score')
+            const dassBtn = document.getElementById('dass21-score')
+            const ghqBtn = document.getElementById('ghq12-score')
+            const bsrsBtn = document.getElementById('bsrs5-score')
+            
+            if (gad7Btn) gad7Btn.textContent = gad7Score !== null ? gad7Score + '分' : ''
+            if (phq9Btn) phq9Btn.textContent = phq9Score !== null ? phq9Score + '分' : ''
+            if (dassBtn) dassBtn.textContent = dass21Done ? '已测' : ''
+            if (ghqBtn) ghqBtn.textContent = ghq12Score !== null ? ghq12Score + '分' : ''
+            if (bsrsBtn) bsrsBtn.textContent = bsrs5Score !== null ? bsrs5Score + '分' : ''
+        }
+
+        function openModal(testId) {
+            currentTest = testId
+            currentQuestionIndex = 0
+            currentAnswers = []
+            allQuestions = []
+            
+            const test = testQuestions[testId]
+            
+            if (testId === 'dass21') {
+                ['depression', 'anxiety', 'stress'].forEach(dim => {
+                    test.questions[dim].forEach((q, i) => {
+                        allQuestions.push({ text: q, dimension: dim, index: i })
+                    })
+                })
+            } else {
+                test.questions.forEach((q, i) => {
+                    allQuestions.push({ text: q, index: i })
+                })
+            }
+            
+            document.getElementById('modal-title').textContent = test.title
+            document.getElementById('total-questions').textContent = allQuestions.length
+            document.getElementById('test-modal').style.display = 'flex'
+            document.getElementById('modal-result').style.display = 'none'
+            document.getElementById('modal-body').style.display = 'block'
+            
+            renderQuestion()
+        }
+
+        function closeModal() {
+            document.getElementById('test-modal').style.display = 'none'
+            updateScoreButtons()
+            updateCharts()
+        }
+
+        function renderQuestion() {
+            if (!allQuestions || allQuestions.length === 0) return
+            
+            if (currentQuestionIndex < 0) currentQuestionIndex = 0
+            else if (currentQuestionIndex >= allQuestions.length) currentQuestionIndex = allQuestions.length - 1
+            
+            const question = allQuestions[currentQuestionIndex]
+            const test = testQuestions[currentTest]
+            
+            if (!question || !question.text) return
+            
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1
+            document.getElementById('question-text').textContent = question.text
+            
+            let optionsHtml = ''
+            test.scoring.forEach((opt, optIdx) => {
+                const isChecked = currentAnswers[currentQuestionIndex] !== undefined && currentAnswers[currentQuestionIndex] === optIdx
+                optionsHtml += `<label><input type="radio" name="answer" value="${optIdx}" ${isChecked ? 'checked' : ''}> ${opt}</label>`
+            })
+            document.getElementById('question-options').innerHTML = optionsHtml
+            
+            document.getElementById('prev-btn').disabled = currentQuestionIndex === 0
+            document.getElementById('next-btn').style.display = currentQuestionIndex === allQuestions.length - 1 ? 'none' : 'block'
+            document.getElementById('submit-btn').style.display = currentQuestionIndex === allQuestions.length - 1 ? 'block' : 'none'
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                saveCurrentAnswer()
+                currentQuestionIndex--
+                renderQuestion()
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < allQuestions.length - 1) {
+                saveCurrentAnswer()
+                currentQuestionIndex++
+                renderQuestion()
+            }
+        }
+
+        function saveCurrentAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked')
+            if (selected) {
+                currentAnswers[currentQuestionIndex] = parseInt(selected.value)
+            }
+        }
+
+        function submitTest() {
+            saveCurrentAnswer()
+            
+            const test = testQuestions[currentTest]
+            let result = ''
+            
+            if (currentTest === 'dass21') {
+                const scores = { depression: 0, anxiety: 0, stress: 0 }
+                allQuestions.forEach((q, i) => {
+                    scores[q.dimension] += currentAnswers[i] || 0
+                })
+                scores.depression *= 2
+                scores.anxiety *= 2
+                scores.stress *= 2
+                
+                const levels = test.getLevel(scores)
+                result = `<h4>测评结果</h4>
+                    <div class="dass-results-modal">
+                        <div class="dass-item"><span>抑郁</span><span class="score" style="color: ${levels.depression.color}">${scores.depression}</span><span>${levels.depression.level}</span></div>
+                        <div class="dass-item"><span>焦虑</span><span class="score" style="color: ${levels.anxiety.color}">${scores.anxiety}</span><span>${levels.anxiety.level}</span></div>
+                        <div class="dass-item"><span>压力</span><span class="score" style="color: ${levels.stress.color}">${scores.stress}</span><span>${levels.stress.level}</span></div>
+                    </div>`
+                
+                saveHistory({ 
+                    date: new Date().toISOString().split('T')[0], 
+                    dass21: scores,
+                    anxiety: scores.anxiety,
+                    depression: scores.depression,
+                    stress: scores.stress
+                })
+            } else if (currentTest === 'bsrs5') {
+                let totalScore = currentAnswers.reduce((a, b) => a + (b || 0), 0)
+                const level = test.getLevel(totalScore, currentAnswers)
+                result = `<h4>测评结果</h4>
+                    <div class="score-display-modal">总分: <span style="color: ${level.color}; font-size: 36px">${totalScore}</span>/20</div>
+                    <div style="color: ${level.color}; font-size: 20px; font-weight: bold;">${level.level}</div>`
+                if (level.warning) result += `<div class="warning-modal">${level.warning}</div>`
+                
+                saveHistory({ date: new Date().toISOString().split('T')[0], bsrs5: totalScore, suicideIdea: currentAnswers[4] })
+            } else {
+                let totalScore = currentAnswers.reduce((a, b) => a + (b || 0), 0)
+                const level = test.getLevel(totalScore)
+                result = `<h4>测评结果</h4>
+                    <div class="score-display-modal">总分: <span style="color: ${level.color}; font-size: 36px">${totalScore}</span>/${test.maxScore}</div>
+                    <div style="color: ${level.color}; font-size: 20px; font-weight: bold;">${level.level}</div>`
+                
+                const entry = { date: new Date().toISOString().split('T')[0] }
+                if (currentTest === 'gad7') entry.anxiety = totalScore
+                else if (currentTest === 'phq9') entry.depression = totalScore
+                else if (currentTest === 'ghq12') entry.ghq12 = totalScore
+                saveHistory(entry)
+            }
+            
+            document.getElementById('result-content').innerHTML = result
+            document.getElementById('modal-body').style.display = 'none'
+            document.getElementById('modal-result').style.display = 'block'
+            
+            setTimeout(() => {
+                closeModal()
+            }, 2000)
+        }
+
+        function calculateRiskScore(level) {
+            if (level.includes('无') || level.includes('正常')) return 0
+            if (level.includes('轻度')) return 1
+            if (level.includes('中度')) return 2
+            if (level.includes('重度') || level.includes('极重度') || level.includes('中重度')) return 3
+            return 0
+        }
+
+        function getComprehensiveAssessment() {
+            const history = loadHistory()
+            if (history.length === 0) return null
+            
+            let anxiety = null, depression = null, dass21 = null, ghq12 = null, bsrs5 = null, suicideIdea = null
+            
+            history.forEach(record => {
+                if (record.anxiety !== undefined) anxiety = record.anxiety
+                if (record.depression !== undefined) depression = record.depression
+                if (record.dass21) dass21 = record.dass21
+                if (record.ghq12 !== undefined) ghq12 = record.ghq12
+                if (record.bsrs5 !== undefined) bsrs5 = record.bsrs5
+                if (record.suicideIdea !== undefined) suicideIdea = record.suicideIdea
+            })
+            
+            let gad7Risk = 0, phq9Risk = 0, dassRisk = 0, ghq12Risk = 0, bsrs5Risk = 0
+            let hasSuicideRisk = false
+            
+            if (anxiety !== null) {
+                const level = testQuestions.gad7.getLevel(anxiety)
+                gad7Risk = calculateRiskScore(level.level)
+            }
+            
+            if (depression !== null) {
+                const level = testQuestions.phq9.getLevel(depression)
+                phq9Risk = calculateRiskScore(level.level)
+            }
+            
+            if (dass21) {
+                const levels = testQuestions.dass21.getLevel(dass21)
+                const maxDim = Math.max(
+                    calculateRiskScore(levels.depression.level),
+                    calculateRiskScore(levels.anxiety.level),
+                    calculateRiskScore(levels.stress.level)
+                )
+                if (levels.depression.level.includes('重度') || levels.anxiety.level.includes('重度') || levels.stress.level.includes('重度')) {
+                    dassRisk = 3
+                } else {
+                    dassRisk = maxDim
+                }
+            }
+            
+            if (ghq12 !== null) {
+                const level = testQuestions.ghq12.getLevel(ghq12)
+                ghq12Risk = calculateRiskScore(level.level)
+            }
+            
+            if (bsrs5 !== null) {
+                const answers = [0, 0, 0, 0, suicideIdea || 0]
+                const level = testQuestions.bsrs5.getLevel(bsrs5, answers)
+                bsrs5Risk = calculateRiskScore(level.level)
+                if ((suicideIdea || 0) >= 2) {
+                    hasSuicideRisk = true
+                }
+            }
+            
+            const totalRisk = gad7Risk + phq9Risk + dassRisk + ghq12Risk + bsrs5Risk
+            const maxSingleRisk = Math.max(gad7Risk, phq9Risk, dassRisk, ghq12Risk, bsrs5Risk)
+            
+            let overallStatus = '', suggestion = '', color = ''
+            
+            if (hasSuicideRisk) {
+                overallStatus = '高风险'
+                suggestion = '您在自杀意念项上得分较高，建议尽快寻求专业心理帮助。'
+                color = '#e74c3c'
+            } else if (totalRisk >= 10 || maxSingleRisk >= 3) {
+                overallStatus = '需关注'
+                suggestion = '您的心理状态需要关注，建议定期进行情绪检查，必要时寻求专业帮助。'
+                color = '#e67e22'
+            } else if (totalRisk >= 5 || maxSingleRisk >= 2) {
+                overallStatus = '轻度困扰'
+                suggestion = '您可能存在轻度心理困扰，建议通过深呼吸练习、写日记等方式进行自我调节。'
+                color = '#f39c12'
+            } else {
+                overallStatus = '良好'
+                suggestion = '您的心理状态良好，请继续保持积极的生活方式。'
+                color = '#27ae60'
+            }
+            
+            let completedTests = 0
+            if (anxiety !== null) completedTests++
+            if (depression !== null) completedTests++
+            if (dass21) completedTests++
+            if (ghq12 !== null) completedTests++
+            if (bsrs5 !== null) completedTests++
+            
+            return {
+                gad7Risk, phq9Risk, dassRisk, ghq12Risk, bsrs5Risk,
+                totalRisk, maxSingleRisk, hasSuicideRisk,
+                overallStatus, suggestion, color,
+                completedTests
+            }
+        }
+
+        function updateCharts() {
+            const history = loadHistory()
+            
+            renderRadarChart(history)
+            renderTrendChart(history)
+            renderComparisonChart(history)
+            updateAssessmentDisplay()
+        }
+
+        function updateAssessmentDisplay() {
+            const assessment = getComprehensiveAssessment()
+            const assessmentDiv = document.getElementById('assessment-result')
+            
+            if (!assessment) {
+                if (assessmentDiv) {
+                    assessmentDiv.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">完成测试后显示综合评估结果</p>'
+                }
+                return
+            }
+            
+            if (!assessmentDiv) {
+                const chartsArea = document.querySelector('.charts-area')
+                const newDiv = document.createElement('div')
+                newDiv.className = 'chart-card assessment-card'
+                newDiv.id = 'assessment-result'
+                chartsArea.appendChild(newDiv)
+            }
+            
+            document.getElementById('assessment-result').innerHTML = `
+                <h4>综合评估</h4>
+                <div class="assessment-content">
+                    <div class="assessment-status" style="color: ${assessment.color}; font-size: 28px; font-weight: bold;">${assessment.overallStatus}</div>
+                    <div class="assessment-suggestion">${assessment.suggestion}</div>
+                    <div class="assessment-details">
+                        <div>完成测试数: ${assessment.completedTests}/5</div>
+                        <div>风险总分: ${assessment.totalRisk}/15</div>
+                    </div>
+                </div>
+            `
+        }
+
+        function renderRadarChart(history) {
+            if (radarChart) {
+                radarChart.destroy()
+                radarChart = null
+            }
+            
+            const ctx = document.getElementById('radarChart').getContext('2d')
+            
+            if (history.length === 0) {
+                ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+                ctx.font = '16px "Noto Serif SC", serif'
+                ctx.fillStyle = '#999'
+                ctx.textAlign = 'center'
+                ctx.fillText('暂无数据', ctx.canvas.width / 2, ctx.canvas.height / 2)
+                return
+            }
+            
+            const latest = history[history.length - 1]
+            const anxiety = latest.anxiety || 0
+            const depression = latest.depression || 0
+            const stress = latest.stress || 0
+            const ghq12 = latest.ghq12 || 0
+            
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['焦虑', '抑郁', '压力', '心理困扰'],
+                    datasets: [{
+                        label: '当前状态',
+                        data: [anxiety, depression, stress, ghq12],
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        borderColor: '#667eea',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 25
+                        }
+                    }
+                }
+            })
+        }
+
+        function renderTrendChart(history) {
+            if (trendChart) {
+                trendChart.destroy()
+                trendChart = null
+            }
+            
+            const ctx = document.getElementById('trendChart').getContext('2d')
+            
+            if (history.length === 0) {
+                ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+                ctx.font = '16px "Noto Serif SC", serif'
+                ctx.fillStyle = '#999'
+                ctx.textAlign = 'center'
+                ctx.fillText('完成测试后显示情绪趋势', ctx.canvas.width / 2, ctx.canvas.height / 2)
+                return
+            }
+            
+            if (history.length < 2) {
+                ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+                ctx.font = '16px "Noto Serif SC", serif'
+                ctx.fillStyle = '#999'
+                ctx.textAlign = 'center'
+                ctx.fillText('完成多次测试后显示趋势', ctx.canvas.width / 2, ctx.canvas.height / 2)
+                return
+            }
+            
+            const dates = history.map(h => h.date)
+            const riskScores = history.map(h => {
+                let gad7Risk = 0, phq9Risk = 0, dassRisk = 0, ghq12Risk = 0, bsrs5Risk = 0
+                
+                if (h.anxiety !== undefined) {
+                    const level = testQuestions.gad7.getLevel(h.anxiety)
+                    gad7Risk = calculateRiskScore(level.level)
+                }
+                if (h.depression !== undefined) {
+                    const level = testQuestions.phq9.getLevel(h.depression)
+                    phq9Risk = calculateRiskScore(level.level)
+                }
+                if (h.dass21) {
+                    const levels = testQuestions.dass21.getLevel(h.dass21)
+                    const maxDim = Math.max(
+                        calculateRiskScore(levels.depression.level),
+                        calculateRiskScore(levels.anxiety.level),
+                        calculateRiskScore(levels.stress.level)
+                    )
+                    if (levels.depression.level.includes('重度') || levels.anxiety.level.includes('重度') || levels.stress.level.includes('重度')) {
+                        dassRisk = 3
+                    } else {
+                        dassRisk = maxDim
+                    }
+                }
+                if (h.ghq12 !== undefined) {
+                    const level = testQuestions.ghq12.getLevel(h.ghq12)
+                    ghq12Risk = calculateRiskScore(level.level)
+                }
+                if (h.bsrs5 !== undefined) {
+                    const answers = [0, 0, 0, 0, h.suicideIdea || 0]
+                    const level = testQuestions.bsrs5.getLevel(h.bsrs5, answers)
+                    bsrs5Risk = calculateRiskScore(level.level)
+                }
+                
+                return gad7Risk + phq9Risk + dassRisk + ghq12Risk + bsrs5Risk
+            })
+            
+            trendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: '综合风险分数',
+                        data: riskScores,
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    scales: { 
+                        y: { 
+                            beginAtZero: true,
+                            max: 15,
+                            ticks: {
+                                stepSize: 3
+                            }
+                        } 
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: "'Noto Serif SC', serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            })
+        }
+
+        function renderComparisonChart(history) {
+            if (comparisonChart) {
+                comparisonChart.destroy()
+                comparisonChart = null
+            }
+            
+            const ctx = document.getElementById('comparisonChart').getContext('2d')
+            
+            if (history.length === 0) {
+                ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+                ctx.font = '16px "Noto Serif SC", serif'
+                ctx.fillStyle = '#999'
+                ctx.textAlign = 'center'
+                ctx.fillText('暂无数据', ctx.canvas.width / 2, ctx.canvas.height / 2)
+                return
+            }
+            
+            const latest = history[history.length - 1]
+            const scores = [
+                { name: 'GAD-7', value: latest.anxiety || 0, max: 21 },
+                { name: 'PHQ-9', value: latest.depression || 0, max: 27 },
+                { name: 'DASS-焦虑', value: latest.dass21?.anxiety || 0, max: 42 },
+                { name: 'DASS-抑郁', value: latest.dass21?.depression || 0, max: 42 },
+                { name: 'GHQ-12', value: latest.ghq12 || 0, max: 36 },
+                { name: 'BSRS-5', value: latest.bsrs5 || 0, max: 20 }
+            ]
+            
+            comparisonChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: scores.map(s => s.name),
+                    datasets: [{
+                        label: '得分',
+                        data: scores.map(s => s.value),
+                        backgroundColor: scores.map(s => s.value > s.max * 0.6 ? '#e74c3c' : s.value > s.max * 0.3 ? '#f39c12' : '#27ae60')
+                    }]
+                },
+                options: { 
+                    responsive: true, 
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', 
+                    scales: { x: { beginAtZero: true, max: 42 } } 
+                }
+            })
+        }
+
+        document.querySelectorAll('.test-btn-vertical').forEach(btn => {
+            btn.addEventListener('click', function() {
+                openModal(this.dataset.test)
+            })
+        })
+
+        document.getElementById('prev-btn').addEventListener('click', prevQuestion)
+        document.getElementById('next-btn').addEventListener('click', nextQuestion)
+        document.getElementById('submit-btn').addEventListener('click', submitTest)
+        document.querySelector('.modal-close').addEventListener('click', closeModal)
+        document.querySelector('.close-result-btn').addEventListener('click', closeModal)
+
+        updateScoreButtons()
+        updateCharts()
+    </script>
+
+</body>
+</html>

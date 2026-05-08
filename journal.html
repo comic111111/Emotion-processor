@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>烦恼卡片 - 涂鸦板</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body.other-page {
+            background-image: url('bgj (2).jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 30px;
+            padding: 80px 20px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+            justify-content: center;
+        }
+
+        .left-panel {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 100;
+        }
+
+        .rabbit-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-left: -50px
+            margin-top: 200px; 
+        }
+
+        .rabbit-container:hover {
+            transform: scale(1.05);
+        }
+
+        .rabbit-img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+        }
+
+        .speech-bubble {
+            position: absolute;
+            top: -120px;
+            right: -60px;
+            background: linear-gradient(145deg, #fffef5, #f5f0e0);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 8px 12px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            color: #333;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            animation: floatUpVertical 4s ease-out forwards;
+            opacity: 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #d4af37;
+        }
+
+        @keyframes floatUpVertical {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-180px);
+            }
+        }
+
+        .center-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .toolbar button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Noto Serif SC', serif;
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            color: #fff;
+        }
+
+        .toolbar button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .toolbar button.active {
+            background: linear-gradient(145deg, #c9a227, #a68723);
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        .color-picker {
+            width: 50px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .brush-size {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .brush-size input {
+            width: 100px;
+        }
+
+        .canvas-container {
+            position: relative;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        #drawingCanvas {
+            display: block;
+            cursor: crosshair;
+        }
+
+        .text-input-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .text-input-area {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px dashed #c9a227;
+            border-radius: 10px;
+            padding: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            color: #333;
+            resize: none;
+            outline: none;
+            pointer-events: auto;
+            min-width: 200px;
+            min-height: 60px;
+        }
+
+        .right-panel {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .panel-title {
+            color: #fff;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            flex-shrink: 0;
+        }
+
+        .cards-list {
+            display: block;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            max-height: calc(100% - 50px);
+            padding-right: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: #c9a227 rgba(255,255,255,0.1);
+        }
+
+        .cards-list::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .cards-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.08);
+            border-radius: 4px;
+        }
+
+        .cards-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(145deg, #c9a227, #a68723);
+            border-radius: 4px;
+            min-height: 20px;
+        }
+
+        .card-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .card-item:hover {
+            transform: scale(1.05);
+        }
+
+        .card-item {
+            margin-bottom: 15px;
+        }
+
+        .card-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .card-delete {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 25px;
+            height: 25px;
+            background: rgba(255, 0, 0, 0.8);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .card-delete:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: scale(1.1);
+        }
+
+        .card-date {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 5px;
+            font-size: 12px;
+            font-family: 'Noto Serif SC', serif;
+            text-align: center;
+        }
+
+        .empty-state {
+            color: rgba(255,255,255,0.5);
+            font-family: 'Noto Serif SC', serif;
+            font-size: 14px;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .save-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            padding: 25px 50px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+
+        .modal-overlay .modal-content {
+            position: relative;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        #previewImage {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-export {
+            margin-top: 20px;
+            padding: 12px 40px;
+            background: linear-gradient(145deg, #c9a227, #a68723);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 3px;
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        .modal-export:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(201, 162, 39, 0.4);
+        }
+
+        .hint-text {
+            margin-top: 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            font-family: 'Noto Serif SC', serif;
+            text-align: center;
+        }
+
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+                align-items: center;
+                padding: 80px 15px 40px;
+            }
+
+            .left-panel {
+                position: fixed;
+                bottom: 20px;
+                left: 10px;
+                z-index: 100;
+            }
+
+            .rabbit-container {
+                margin-left: 0;
+                margin-top: 0;
+            }
+
+            .rabbit-img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .speech-bubble {
+                top: -80px;
+                right: -40px;
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+            @keyframes floatUpVertical {
+                0% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(-120px);
+                }
+            }
+
+            .right-panel {
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                max-height: 300px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+
+            .panel-title {
+                width: 100%;
+            }
+
+            .cards-list {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                overflow-y: hidden;
+                max-height: none;
+                padding-right: 0;
+                padding-bottom: 10px;
+            }
+
+            .card-item {
+                flex-shrink: 0;
+                width: 150px;
+                margin-right: 15px;
+                margin-bottom: 0;
+            }
+
+            .card-item img {
+                width: 150px;
+                height: 110px;
+                object-fit: cover;
+            }
+
+            .toolbar {
+                gap: 10px;
+                padding: 12px 20px;
+            }
+
+            .toolbar button {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
+            .color-picker {
+                width: 45px;
+                height: 35px;
+            }
+
+            .brush-size input {
+                width: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .rabbit-img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .speech-bubble {
+                top: -60px;
+                right: -30px;
+                font-size: 10px;
+                padding: 5px 8px;
+            }
+
+            .toolbar {
+                gap: 8px;
+            }
+
+            .toolbar button {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .card-item {
+                width: 120px;
+            }
+
+            .card-item img {
+                width: 120px;
+                height: 90px;
+            }
+
+            .save-message {
+                font-size: 18px;
+                padding: 20px 30px;
+            }
+
+            .modal-overlay .modal-content {
+                padding: 15px;
+            }
+
+            .modal-export {
+                padding: 10px 30px;
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .left-panel {
+                display: none;
+            }
+
+            .toolbar {
+                gap: 5px;
+                padding: 10px 15px;
+            }
+
+            .toolbar button {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+
+            .color-picker {
+                width: 40px;
+                height: 30px;
+            }
+
+            .card-item {
+                width: 100px;
+            }
+
+            .card-item img {
+                width: 100px;
+                height: 75px;
+            }
+
+            .save-message {
+                font-size: 16px;
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body class="other-page">
+    <div class="nav">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="toolkit.html">急救工具箱</a></li>
+            <li><a href="journal.html">烦恼卡片</a></li>
+            <li><a href="tarot.html">每日塔罗</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="left-panel">
+            <div class="rabbit-container" id="rabbitContainer">
+                <img src="兔子.png" alt="兔子" class="rabbit-img">
+            </div>
+            <p style="color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 10px; text-align: center; font-family: 'Noto Serif SC', serif;">兔夫斯基如是说</p>
+        </div>
+
+        <div class="center-panel">
+            <div class="toolbar">
+                <button id="drawBtn" class="active">画笔</button>
+                <button id="textBtn">文字</button>
+                <button id="pickColorBtn">取色</button>
+                <button id="eraseBtn">橡皮擦</button>
+                <button id="undoBtn">撤销</button>
+                <button id="clearBtn">清空</button>
+                <button id="saveBtn">保存</button>
+                
+                <div class="brush-size">
+                    <span>笔刷大小:</span>
+                    <input type="range" id="brushSize" min="1" max="30" value="5">
+                    <span id="sizeValue">5px</span>
+                </div>
+                
+                <input type="color" id="colorPicker" value="#333333" class="color-picker">
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="drawingCanvas" width="700" height="500"></canvas>
+                <div class="text-input-layer" id="textInputLayer"></div>
+            </div>
+
+            <p class="hint-text">🎨 使用鼠标或触摸绘制 </p>
+        </div>
+
+        <div class="right-panel">
+            <h3 class="panel-title">📝 烦恼卡片</h3>
+            <div class="cards-list" id="cardsList">
+                <div class="empty-state">暂无卡片<br>保存后会显示在这里</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePreviewModal()">×</button>
+            <img src="" alt="预览图片" id="previewImage">
+            <button class="modal-export" id="modalExportBtn">导出图片</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('drawingCanvas');
+        const ctx = canvas.getContext('2d');
+        const textInputLayer = document.getElementById('textInputLayer');
+        const rabbitContainer = document.getElementById('rabbitContainer');
+        const cardsList = document.getElementById('cardsList');
+        const hintText = document.querySelector('.hint-text');
+        const previewModal = document.getElementById('previewModal');
+        const previewImage = document.getElementById('previewImage');
+        const modalExportBtn = document.getElementById('modalExportBtn');
+        
+        let currentCard = null;
+        
+        let isDrawing = false;
+        let tool = 'draw';
+        let brushColor = '#333333';
+        let brushSize = 5;
+        let history = [];
+
+        const comfortMessages = [
+            "当无力改变风向时，就调整帆的角度",
+            "人在决定幸福的时候开始幸福",
+            "你只能靠自己，但幸运的是，你总能靠自己",
+            "在意谁的看法，就会变成谁的裤衩",
+            "人，焦虑没什么不好的，就像饼干，焦焦的也很好吃",
+            "这是糟糕的一天，不是糟糕的一生，我们明天再试一次"
+        ];
+
+        const drawBtn = document.getElementById('drawBtn');
+        const textBtn = document.getElementById('textBtn');
+        const pickColorBtn = document.getElementById('pickColorBtn');
+        const eraseBtn = document.getElementById('eraseBtn');
+        const undoBtn = document.getElementById('undoBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const colorPicker = document.getElementById('colorPicker');
+        const brushSizeInput = document.getElementById('brushSize');
+        const sizeValue = document.getElementById('sizeValue');
+
+        function saveState() {
+            history.push(canvas.toDataURL('image/jpeg', 0.8));
+            if (history.length > 50) {
+                history.shift();
+            }
+        }
+
+        function setTool(newTool) {
+            tool = newTool;
+            drawBtn.classList.remove('active');
+            textBtn.classList.remove('active');
+            pickColorBtn.classList.remove('active');
+            eraseBtn.classList.remove('active');
+            
+            if (tool === 'draw') {
+                drawBtn.classList.add('active');
+                canvas.style.cursor = 'crosshair';
+                hintText.textContent = '🎨 使用鼠标或触摸绘制 ';
+            } else if (tool === 'text') {
+                textBtn.classList.add('active');
+                canvas.style.cursor = 'text';
+                hintText.textContent = '📝 点击画布添加文字 | Enter键确认输入';
+            } else if (tool === 'pickColor') {
+                pickColorBtn.classList.add('active');
+                canvas.style.cursor = 'crosshair';
+            } else if (tool === 'erase') {
+                eraseBtn.classList.add('active');
+                canvas.style.cursor = 'cell';
+            }
+        }
+
+        drawBtn.addEventListener('click', () => setTool('draw'));
+        textBtn.addEventListener('click', () => setTool('text'));
+        pickColorBtn.addEventListener('click', () => setTool('pickColor'));
+        eraseBtn.addEventListener('click', () => setTool('erase'));
+
+        undoBtn.addEventListener('click', () => {
+            if (history.length > 0) {
+                const lastState = history.pop();
+                const img = new Image();
+                img.onload = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = lastState;
+            }
+        });
+
+        colorPicker.addEventListener('input', (e) => {
+            brushColor = e.target.value;
+        });
+
+        brushSizeInput.addEventListener('input', (e) => {
+            brushSize = parseInt(e.target.value);
+            sizeValue.textContent = brushSize + 'px';
+        });
+
+        clearBtn.addEventListener('click', () => {
+            saveState();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        });
+
+        function getCards() {
+            const stored = localStorage.getItem('journal_cards');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveCard() {
+            const cards = getCards();
+            const newCard = {
+                id: Date.now(),
+                image: canvas.toDataURL('image/jpeg', 0.8),
+                date: new Date().toLocaleString('zh-CN')
+            };
+            cards.unshift(newCard);
+            localStorage.setItem('journal_cards', JSON.stringify(cards));
+            renderCards();
+        }
+
+        saveBtn.addEventListener('click', () => {
+            saveCard();
+            showSaveMessage();
+        });
+
+        function showSaveMessage() {
+            const message = document.createElement('div');
+            message.className = 'save-message';
+            message.textContent = '烦恼已经被留在这了，现在，向前看';
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(message);
+                }, 500);
+            }, 2000);
+        }
+
+        function deleteCard(id) {
+            const cards = getCards();
+            const filtered = cards.filter(card => card.id !== id);
+            localStorage.setItem('journal_cards', JSON.stringify(filtered));
+            renderCards();
+        }
+
+        function exportCard(card) {
+            const link = document.createElement('a');
+            link.download = `烦恼卡片_${card.date}.jpg`;
+            link.href = card.image;
+            link.click();
+        }
+
+        function renderCards() {
+            const cards = getCards();
+            
+            if (cards.length === 0) {
+                cardsList.innerHTML = '<div class="empty-state">暂无卡片<br>保存后会显示在这里</div>';
+                return;
+            }
+            
+            cardsList.innerHTML = '';
+            
+            cards.forEach(card => {
+                const cardItem = document.createElement('div');
+                cardItem.className = 'card-item';
+                
+                const img = document.createElement('img');
+                img.src = card.image;
+                img.alt = '卡片';
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'card-delete';
+                deleteBtn.textContent = '×';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteCard(card.id);
+                });
+                
+                const dateDiv = document.createElement('div');
+                dateDiv.className = 'card-date';
+                dateDiv.textContent = card.date;
+                
+                cardItem.addEventListener('click', () => {
+                    openPreviewModal(card);
+                });
+                
+                cardItem.appendChild(img);
+                cardItem.appendChild(deleteBtn);
+                cardItem.appendChild(dateDiv);
+                
+                cardsList.appendChild(cardItem);
+            });
+        }
+
+        function openPreviewModal(card) {
+            currentCard = card;
+            previewImage.src = card.image;
+            previewModal.classList.add('show');
+        }
+
+        function closePreviewModal() {
+            previewModal.classList.remove('show');
+            currentCard = null;
+        }
+
+        modalExportBtn.addEventListener('click', () => {
+            if (currentCard) {
+                exportCard(currentCard);
+                closePreviewModal();
+            }
+        });
+
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                closePreviewModal();
+            }
+        });
+
+        rabbitContainer.addEventListener('click', () => {
+            const bubble = document.createElement('div');
+            bubble.className = 'speech-bubble';
+            bubble.textContent = comfortMessages[Math.floor(Math.random() * comfortMessages.length)];
+            rabbitContainer.appendChild(bubble);
+            
+            setTimeout(() => {
+                bubble.remove();
+            }, 4000);
+        });
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(x => {
+                const hex = x.toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+        }
+
+        function getPosition(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            
+            if (e.touches) {
+                return {
+                    x: (e.touches[0].clientX - rect.left) * scaleX,
+                    y: (e.touches[0].clientY - rect.top) * scaleY
+                };
+            } else {
+                return {
+                    x: (e.clientX - rect.left) * scaleX,
+                    y: (e.clientY - rect.top) * scaleY
+                };
+            }
+        }
+
+        function startDrawing(e) {
+            e.preventDefault();
+            if (tool === 'text') return;
+            
+            if (tool === 'pickColor') {
+                const pos = getPosition(e);
+                const imageData = ctx.getImageData(pos.x, pos.y, 1, 1);
+                const r = imageData.data[0];
+                const g = imageData.data[1];
+                const b = imageData.data[2];
+                brushColor = `rgb(${r}, ${g}, ${b})`;
+                colorPicker.value = rgbToHex(r, g, b);
+                setTool('draw');
+                return;
+            }
+            
+            saveState();
+            isDrawing = true;
+            const pos = getPosition(e);
+            
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            
+            ctx.strokeStyle = tool === 'erase' ? '#ffffff' : brushColor;
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
+
+        function draw(e) {
+            e.preventDefault();
+            if (!isDrawing || tool === 'text' || tool === 'pickColor') return;
+            
+            const pos = getPosition(e);
+            
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', startDrawing);
+        canvas.addEventListener('touchmove', draw);
+        canvas.addEventListener('touchend', stopDrawing);
+
+        canvas.addEventListener('click', (e) => {
+            if (tool !== 'text') return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+            
+            const textArea = document.createElement('textarea');
+            textArea.className = 'text-input-area';
+            textArea.style.left = (x - 100) + 'px';
+            textArea.style.top = (y - 30) + 'px';
+            textArea.placeholder = '输入文字...';
+            
+            textArea.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' && !event.shiftKey) {
+                    event.preventDefault();
+                    textArea.blur();
+                    saveState();
+                    drawTextToCanvas(textArea, x, y);
+                }
+            });
+            
+            textArea.addEventListener('blur', () => {
+                if (textArea.value.trim()) {
+                    saveState();
+                    drawTextToCanvas(textArea, x, y);
+                }
+                textInputLayer.removeChild(textArea);
+            });
+            
+            textInputLayer.appendChild(textArea);
+            textArea.focus();
+        });
+
+        function drawTextToCanvas(textArea, x, y) {
+            ctx.fillStyle = brushColor;
+            ctx.font = `${brushSize * 3}px 'Noto Serif SC', serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(textArea.value, x, y);
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        saveState();
+        
+        renderCards();
+    </script>
+</body>
+</html>

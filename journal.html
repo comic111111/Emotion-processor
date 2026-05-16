@@ -164,6 +164,18 @@
             cursor: crosshair;
         }
 
+        @media (max-width: 768px) {
+            .canvas-container {
+                border-radius: 15px;
+                overflow: hidden;
+            }
+
+            #drawingCanvas {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
         .text-input-layer {
             position: absolute;
             top: 0;
@@ -639,7 +651,7 @@
             </div>
 
             <div class="canvas-container">
-                <canvas id="drawingCanvas" width="700" height="500"></canvas>
+                <canvas id="drawingCanvas" width="700" height="500" class="drawing-canvas"></canvas>
                 <div class="text-input-layer" id="textInputLayer"></div>
             </div>
 
@@ -663,8 +675,18 @@
     </div>
 
     <script>
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        
         const canvas = document.getElementById('drawingCanvas');
         const ctx = canvas.getContext('2d');
+        
+        if (isMobile) {
+            canvas.width = 320;
+            canvas.height = 240;
+        } else {
+            canvas.width = 700;
+            canvas.height = 500;
+        }
         const textInputLayer = document.getElementById('textInputLayer');
         const rabbitContainer = document.getElementById('rabbitContainer');
         const cardsList = document.getElementById('cardsList');

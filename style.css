@@ -1306,6 +1306,32 @@ body.tarot-page .nav {
     body {
         min-height: 100vh;
         font-size: 14px;
+        background: #5a7a9a !important;
+    }
+
+    body.other-page {
+        background: #5a7a9a !important;
+    }
+
+    body.tarot-page {
+        background: #2c3e50 !important;
+    }
+
+    section {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    section img {
+        display: none;
+    }
+
+    section::before {
+        display: none;
+    }
+
+    .parallax-bg {
+        display: none !important;
     }
 
     .nav {
@@ -1321,6 +1347,20 @@ body.tarot-page .nav {
     .nav ul li a {
         font-size: 12px;
         padding: 5px 10px;
+    }
+
+    * {
+        transition: none !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    .img-box {
+        transition: none !important;
+    }
+
+    .breathing-circle {
+        transition: transform 1s ease !important;
     }
 
     .btn-group {

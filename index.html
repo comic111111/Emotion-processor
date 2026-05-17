@@ -91,24 +91,33 @@
    </div>
         
         <script type="text/javascript">
-            if (!localStorage.getItem('nickname')) {
-                window.location.href = 'login.html';
-            }
-
-            window.onload = function() {
-                var nicknameDisplay = document.getElementById('nicknameDisplay');
-                if (nicknameDisplay) {
-                    nicknameDisplay.textContent = localStorage.getItem('nickname') || '朋友';
-                }
-                
+            function hideLoadingScreen() {
                 var loadingScreen = document.getElementById('loading-screen');
                 if (loadingScreen) {
                     loadingScreen.classList.add('hidden');
                     setTimeout(function() {
                         loadingScreen.style.display = 'none';
-                    }, 500);
+                    }, 300);
                 }
-            };
+            }
+
+            if (!localStorage.getItem('nickname')) {
+                window.location.href = 'login.html';
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var nicknameDisplay = document.getElementById('nicknameDisplay');
+                if (nicknameDisplay) {
+                    nicknameDisplay.textContent = localStorage.getItem('nickname') || '朋友';
+                }
+                hideLoadingScreen();
+            });
+
+            window.addEventListener('load', function() {
+                hideLoadingScreen();
+            });
+
+            setTimeout(hideLoadingScreen, 5000);
 
             window.addEventListener('load', function() {
                 var nav = document.querySelector('.nav');
